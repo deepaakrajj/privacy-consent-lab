@@ -10,19 +10,23 @@
 </head>
 <body>
   <p class="notice">Simulation. Use fake data only.</p>
-  <nav>
+  <nav class="nav">
     <a href="/">Home</a>
     <a href="/newsletter.html">Newsletter</a>
     <a href="/privacy.html">Privacy choices</a>
   </nav>
-  <h1>Newsletter signup</h1>
-  <form id="signup-form">
-    <label for="name">Name</label>
-    <input id="name" name="name" maxlength="100" required>
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" maxlength="254" required>
-    <p><button type="submit">Sign up</button></p>
-  </form>
-  <p id="message"></p>
+  <main class="page">
+    <h1>Stay in the loop.</h1>
+    <p class="lead">New products, by email.</p>
+    <form id="signup-form" class="card">
+      <label for="name">Name</label>
+      <input id="name" name="name" maxlength="100" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="254" required>
+      <button class="button" type="submit">Sign up</button>
+    </form>
+    <p id="message" role="status"></p>
+  </main>
+  <footer>Simulation. Not a real store. Nothing is for sale.</footer>
 </body>
 </html>
