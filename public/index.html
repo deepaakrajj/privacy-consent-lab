@@ -16,32 +16,60 @@
     <a href="/privacy.html">Privacy choices</a>
   </nav>
   <main>
-    <section class="hero">
-      <h1>Light, made simple.</h1>
-      <p>Meet the Demo Lamp.</p>
-      <a class="button" href="/newsletter.html">Get updates</a>
-      <svg viewBox="0 0 200 200" role="img" aria-label="Drawing of a desk lamp">
-        <path d="M80 40 L120 40 L145 95 L55 95 Z" fill="#ffd166"/>
-        <rect x="97" y="95" width="6" height="75" fill="#c9ced6"/>
-        <rect x="65" y="170" width="70" height="8" rx="4" fill="#c9ced6"/>
+    <section class="hero night">
+      <h1>Good night, dark corners.</h1>
+      <p>The Demo Lamp. Soft light for late hours.</p>
+      <a class="button warm" href="/newsletter.html">Get updates</a>
+      <svg viewBox="0 0 400 310" role="img" aria-label="Drawing of a glowing desk lamp">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd166" stop-opacity="0.6"/>
+            <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2a93b"/>
+            <stop offset="1" stop-color="#ffe9b0"/>
+          </linearGradient>
+        </defs>
+        <path d="M140 130 L260 130 L370 310 L30 310 Z" fill="url(#glow)"/>
+        <rect x="196" y="130" width="8" height="165" fill="#c79a5b"/>
+        <rect x="145" y="292" width="110" height="12" rx="6" fill="#c79a5b"/>
+        <path d="M165 40 Q200 28 235 40 L264 130 Q200 142 136 130 Z" fill="url(#shade)"/>
+      </svg>
+    </section>
+    <section class="dawn">
+      <h2>Mornings, held.</h2>
+      <p>The Demo Mug keeps the first hour warm.</p>
+      <svg viewBox="0 0 300 260" role="img" aria-label="Drawing of a steaming mug">
+        <defs>
+          <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0f8a63"/>
+            <stop offset="1" stop-color="#075038"/>
+          </linearGradient>
+        </defs>
+        <path d="M120 70 q-12 -18 0 -34 q12 -16 0 -30 M160 70 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+        <path d="M195 120 h18 a24 24 0 0 1 24 24 v18 a24 24 0 0 1 -24 24 h-18" fill="none" stroke="#075038" stroke-width="14"/>
+        <rect x="80" y="85" width="120" height="145" rx="22" fill="url(#mug)"/>
+        <ellipse cx="140" cy="244" rx="85" ry="8" fill="#4d3d2a" opacity="0.18"/>
       </svg>
     </section>
     <section class="tiles">
       <article class="tile">
-        <h2>Demo Mug</h2>
-        <p>Warm coffee. Longer mornings.</p>
-        <svg viewBox="0 0 200 200" role="img" aria-label="Drawing of a mug">
-          <path d="M130 80 h12 a16 16 0 0 1 16 16 v14 a16 16 0 0 1 -16 16 h-12" fill="none" stroke="#0b6e4f" stroke-width="10"/>
-          <rect x="55" y="55" width="78" height="100" rx="14" fill="#0b6e4f"/>
-        </svg>
-      </article>
-      <article class="tile">
         <h2>Demo Pack</h2>
-        <p>One bag for every day.</p>
+        <p>Room for the whole day.</p>
         <svg viewBox="0 0 200 200" role="img" aria-label="Drawing of a backpack">
           <path d="M80 50 a20 20 0 0 1 40 0" fill="none" stroke="#14171c" stroke-width="8"/>
           <rect x="55" y="48" width="90" height="120" rx="26" fill="#e07a5f"/>
           <rect x="70" y="108" width="60" height="44" rx="10" fill="#c4634a"/>
+        </svg>
+      </article>
+      <article class="tile">
+        <h2>Demo Bottle</h2>
+        <p>Cold water, any weather.</p>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Drawing of a water bottle">
+          <rect x="84" y="30" width="32" height="22" rx="5" fill="#14171c"/>
+          <rect x="70" y="50" width="60" height="122" rx="20" fill="#3d7ea6"/>
+          <rect x="70" y="95" width="60" height="26" fill="#a9d0e6"/>
         </svg>
       </article>
     </section>

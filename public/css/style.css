@@ -32,3 +32,17 @@ input { width: 100%; margin-bottom: 1.2rem; padding: 0.8rem 1rem; font: inherit;
 a:focus-visible, input:focus-visible, .button:focus-visible { outline: 3px solid #4c9ffe; outline-offset: 2px; }
 
 footer { padding: 2rem 1rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+
+.night { min-height: 90vh; display: flex; flex-direction: column; align-items: center; padding-bottom: 0; background: radial-gradient(circle at 50% 80%, #6b4e16 0%, #1f1a17 45%, #0d0f13 100%); }
+.night svg { width: min(560px, 95%); margin-top: auto; }
+.button.warm { background: #ffd166; color: var(--ink); font-weight: 600; }
+.button.warm:hover { background: #ffdf94; }
+
+.dawn { padding: 6rem 1rem 4rem; text-align: center; background: linear-gradient(#f7c98b, #fdf3e4); }
+.dawn p { margin: 0; font-size: 1.3rem; color: #4d3d2a; }
+.dawn svg { display: block; width: min(400px, 80%); margin: 2rem auto 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .night h1, .night p, .night .button { animation: rise 0.8s ease-out both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
