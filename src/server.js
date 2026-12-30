@@ -10,6 +10,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use('/vendor/klaro', express.static(path.join(__dirname, '..', 'node_modules', 'klaro', 'dist')));
 
 app.post('/collect/:tracker', (req, res) => {
   const { tracker } = req.params;

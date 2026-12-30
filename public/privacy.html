@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy choices (Simulation)</title>
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/trackers/analytics.js" defer></script>
-  <script src="/trackers/marketing.js" defer></script>
+  <script type="text/plain" data-type="application/javascript" data-name="analytics" data-src="/trackers/analytics.js"></script>
+  <script type="text/plain" data-type="application/javascript" data-name="marketing" data-src="/trackers/marketing.js"></script>
+  <script src="/js/consent-config.js" defer></script>
+  <script src="/vendor/klaro/klaro.js" data-config="klaroConfig" defer></script>
 </head>
 <body>
   <p class="notice">Simulation. Fake company and fake data.</p>
@@ -17,8 +19,13 @@
   </nav>
   <main class="page">
     <h1>Privacy choices</h1>
-    <p class="card">By using this site, you accept all cookies.</p>
+    <div class="card">
+      <p>Tracking is off until you turn it on. You can change your mind at any time.</p>
+      <button type="button" class="button tracking-off">Turn off all tracking</button>
+      <button type="button" class="button cookie-settings">Choose by category</button>
+      <p id="choice-message" role="status"></p>
+    </div>
   </main>
-  <footer>Simulation. Not a real store. Nothing is for sale.</footer>
+  <footer>Simulation. Not a real store. Nothing is for sale. <button type="button" class="cookie-settings">Cookie settings</button></footer>
 </body>
 </html>

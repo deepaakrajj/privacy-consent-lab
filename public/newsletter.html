@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Newsletter (Simulation)</title>
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/trackers/analytics.js" defer></script>
-  <script src="/trackers/marketing.js" defer></script>
+  <script type="text/plain" data-type="application/javascript" data-name="analytics" data-src="/trackers/analytics.js"></script>
+  <script type="text/plain" data-type="application/javascript" data-name="marketing" data-src="/trackers/marketing.js"></script>
   <script src="/js/newsletter.js" defer></script>
+  <script src="/js/consent-config.js" defer></script>
+  <script src="/vendor/klaro/klaro.js" data-config="klaroConfig" defer></script>
 </head>
 <body>
   <p class="notice">Simulation. Use fake data only.</p>
@@ -28,6 +30,6 @@
     </form>
     <p id="message" role="status"></p>
   </main>
-  <footer>Simulation. Not a real store. Nothing is for sale.</footer>
+  <footer>Simulation. Not a real store. Nothing is for sale. <button type="button" class="cookie-settings">Cookie settings</button></footer>
 </body>
 </html>
