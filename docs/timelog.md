@@ -6,3 +6,5 @@ Step 1B-2 design start: Sun Dec 27 18:40:40 MST 2026
 Step 1B-2 design end: Sun Dec 27 18:41:30 MST 2026
 Step 1B-3 start: Sun Dec 27 18:43:34 MST 2026
 Step 1B-3 end: Sun Dec 27 18:44:10 MST 2026
+Step 1C start: Sun Dec 27 18:45:12 MST 2026
+Step 1C end: Tue Dec 29 18:25:59 MST 2026

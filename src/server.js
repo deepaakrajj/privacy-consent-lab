@@ -1,10 +1,12 @@
 const path = require('node:path');
 const express = require('express');
+const pool = require('./db');
 
 const app = express();
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = process.env.PORT || 3000;
 const TRACKERS = ['analytics', 'marketing'];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -16,6 +18,25 @@ app.post('/collect/:tracker', (req, res) => {
   }
   console.log(`[${tracker}] ${JSON.stringify(req.body)}`);
   res.status(204).end();
+});
+
+app.post('/api/newsletter', async (req, res) => {
+  const name = String(req.body?.name ?? '').trim();
+  const email = String(req.body?.email ?? '').trim().toLowerCase();
+
+  if (!name || name.length > 100 || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    return res.status(400).json({ message: 'Enter a valid name and email.' });
+  }
+
+  try {
+    await pool.execute('INSERT INTO subscribers (name, email) VALUES (?, ?)', [name, email]);
+  } catch (error) {
+    if (error.code !== 'ER_DUP_ENTRY') {
+      console.error('Signup failed:', error.code);
+      return res.status(500).json({ message: 'Something went wrong. Try again.' });
+    }
+  }
+  res.status(201).json({ message: 'Thanks for signing up.' });
 });
 
 app.listen(PORT, HOST, () => {
