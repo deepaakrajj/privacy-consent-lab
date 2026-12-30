@@ -1,0 +1,71 @@
+newman
+
+Consent API tests
+
+→ 1. Save a choice
+  POST http://localhost:3000/api/consent [201 Created, 364B, 24ms]
+  ✓  Status is 201
+  ✓  Saved analytics only
+  ✓  Policy version is recorded
+  ✓  Time is recorded
+
+→ 2. Read the choice
+  GET http://localhost:3000/api/consent/694082bd-280d-4f96-b06a-3fed118633ce [200 OK, 508B, 5ms]
+  ✓  Status is 200
+  ✓  Current choice is analytics only
+  ✓  History has 1 record(s)
+
+→ 3. Withdraw
+  POST http://localhost:3000/api/consent/694082bd-280d-4f96-b06a-3fed118633ce/withdraw [200 OK, 364B, 7ms]
+  ✓  Status is 200
+  ✓  Everything is off
+
+→ 4. History keeps both records
+  GET http://localhost:3000/api/consent/694082bd-280d-4f96-b06a-3fed118633ce [200 OK, 642B, 3ms]
+  ✓  Newest is withdraw, oldest is save
+
+→ 5. Bad visitor ID
+  POST http://localhost:3000/api/consent [400 Bad Request, 282B, 2ms]
+  ✓  Status is 400
+  ✓  Message explains the problem
+
+→ 6. Text instead of true or false
+  POST http://localhost:3000/api/consent [400 Bad Request, 304B, 2ms]
+  ✓  Status is 400
+
+→ 7. Unknown policy version
+  POST http://localhost:3000/api/consent [400 Bad Request, 286B, 3ms]
+  ✓  Status is 400
+
+→ 8. SQL injection attempt
+  GET http://localhost:3000/api/consent/x'%20OR%20'1'='1 [400 Bad Request, 282B, 2ms]
+  ✓  Status is 400
+  ✓  No data is returned
+
+→ 9. Unknown visitor
+  GET http://localhost:3000/api/consent/22222222-2222-4222-8222-222222222222 [404 Not Found, 272B, 3ms]
+  ✓  Status is 404
+
+→ 10. Bad requests saved nothing
+  GET http://localhost:3000/api/consent/694082bd-280d-4f96-b06a-3fed118633ce [200 OK, 642B, 3ms]
+  ✓  History has 2 record(s)
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              18 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 202ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.54kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 24ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘

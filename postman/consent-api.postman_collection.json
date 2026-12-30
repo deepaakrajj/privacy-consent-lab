@@ -1,0 +1,299 @@
+{
+  "info": {
+    "name": "Consent API tests",
+    "description": "Simulation. Tests for saving, reading and withdrawing consent, and for bad requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "visitorId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Save a choice",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('visitorId', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.test('Saved analytics only', () => pm.expect(pm.response.json().categories).to.eql({\"analytics\":true,\"marketing\":false}));",
+              "pm.test('Policy version is recorded', () => pm.expect(pm.response.json().policyVersion).to.eql(\"1.0\"));",
+              "pm.test('Time is recorded', () => pm.expect(pm.response.json().time).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consent",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"visitorId\":\"{{visitorId}}\",\"categories\":{\"analytics\":true,\"marketing\":false},\"policyVersion\":\"1.0\"}"
+        }
+      }
+    },
+    {
+      "name": "2. Read the choice",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Current choice is analytics only', () => pm.expect(pm.response.json().current.categories).to.eql({\"analytics\":true,\"marketing\":false}));",
+              "pm.test('History has 1 record(s)', () => pm.expect(pm.response.json().history).to.have.lengthOf(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consent/{{visitorId}}"
+      }
+    },
+    {
+      "name": "3. Withdraw",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Everything is off', () => pm.expect(pm.response.json().categories).to.eql({\"analytics\":false,\"marketing\":false}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consent/{{visitorId}}/withdraw"
+      }
+    },
+    {
+      "name": "4. History keeps both records",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Newest is withdraw, oldest is save', () => pm.expect(pm.response.json().history.map((row) => row.action)).to.eql([\"withdraw\",\"save\"]));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consent/{{visitorId}}"
+      }
+    },
+    {
+      "name": "5. Bad visitor ID",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Message explains the problem', () => pm.expect(pm.response.json().message).to.eql(\"Visitor ID is not valid.\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consent",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"visitorId\":\"bad\",\"categories\":{\"analytics\":true,\"marketing\":false},\"policyVersion\":\"1.0\"}"
+        }
+      }
+    },
+    {
+      "name": "6. Text instead of true or false",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consent",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"visitorId\":\"{{visitorId}}\",\"categories\":{\"analytics\":\"yes\",\"marketing\":false},\"policyVersion\":\"1.0\"}"
+        }
+      }
+    },
+    {
+      "name": "7. Unknown policy version",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consent",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"visitorId\":\"{{visitorId}}\",\"categories\":{\"analytics\":true,\"marketing\":false},\"policyVersion\":\"99\"}"
+        }
+      }
+    },
+    {
+      "name": "8. SQL injection attempt",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('No data is returned', () => pm.expect(pm.response.json()).to.not.have.property('history'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consent/x'%20OR%20'1'='1"
+      }
+    },
+    {
+      "name": "9. Unknown visitor",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consent/22222222-2222-4222-8222-222222222222"
+      }
+    },
+    {
+      "name": "10. Bad requests saved nothing",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": []
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('History has 2 record(s)', () => pm.expect(pm.response.json().history).to.have.lengthOf(2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consent/{{visitorId}}"
+      }
+    }
+  ]
+}
