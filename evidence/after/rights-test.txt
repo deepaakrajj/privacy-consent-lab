@@ -1,0 +1,12 @@
+1. Unknown email gets the same answer
+{"message":"If this email is on our list, we sent a code."} [202]
+2. Known email
+{"message":"If this email is on our list, we sent a code."} [202]
+3. Wrong code
+{"message":"The code is wrong or too old. Ask for a new one."} [403]
+4. Copy code used to delete
+{"message":"The code is wrong or too old. Ask for a new one."} [403]
+5. Right code
+{"message":"This is all the data we have with your email.","data":{"name":"Test Person","email":"test1@example.com","signedUp":"2026-12-30T01:19:24.000Z","usedFor":"Sending the newsletter"}} [200]
+6. Same code again
+{"message":"The code is wrong or too old. Ask for a new one."} [403]

@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS rights_codes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email_hash CHAR(64) NOT NULL,
+  type ENUM('copy', 'delete') NOT NULL,
+  code_hash CHAR(64) NOT NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  expires_at DATETIME NOT NULL,
+  INDEX (email_hash)
+);
+
+CREATE TABLE IF NOT EXISTS rights_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  type ENUM('copy', 'delete') NOT NULL,
+  deleted_data VARCHAR(255) NOT NULL,
+  kept_data VARCHAR(255) NOT NULL,
+  completed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

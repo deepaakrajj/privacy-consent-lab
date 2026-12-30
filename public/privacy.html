@@ -10,6 +10,7 @@
   <script src="/js/consent-config.js" defer></script>
   <script src="/vendor/klaro/klaro.js" data-config="klaroConfig" defer></script>
   <script src="/js/consent-save.js" defer></script>
+  <script src="/js/rights.js" defer></script>
 </head>
 <body>
   <p class="notice">Simulation. Fake company and fake data.</p>
@@ -26,6 +27,21 @@
       <button type="button" class="button cookie-settings">Choose by category</button>
       <p id="choice-message" role="status"></p>
     </div>
+    <h2>Your data</h2>
+    <p>Get a copy of your newsletter data, or delete it. We send a code to check that it is you.</p>
+    <form id="rights-form" class="card">
+      <label for="rights-email">Email</label>
+      <input id="rights-email" name="email" type="email" maxlength="254" required>
+      <button class="button" type="submit" value="copy">Get a copy</button>
+      <button class="button" type="submit" value="delete">Delete my data</button>
+    </form>
+    <form id="code-form" class="card" hidden>
+      <label for="rights-code">6-digit code</label>
+      <input id="rights-code" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+      <button class="button" type="submit">Confirm</button>
+    </form>
+    <p id="rights-message" role="status"></p>
+    <pre id="rights-result"></pre>
   </main>
   <footer>Simulation. Not a real store. Nothing is for sale. <button type="button" class="cookie-settings">Cookie settings</button></footer>
 </body>

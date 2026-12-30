@@ -2,6 +2,8 @@ const path = require('node:path');
 const express = require('express');
 const pool = require('./db');
 const consentRouter = require('./consent');
+const rightsRouter = require('./rights');
+const deleteOldData = require('./retention');
 
 const app = express();
 const HOST = process.env.HOST || '127.0.0.1';
@@ -42,6 +44,7 @@ app.post('/api/newsletter', async (req, res) => {
 });
 
 app.use('/api/consent', consentRouter);
+app.use('/api/rights', rightsRouter);
 
 app.use((error, req, res, next) => {
   if (error.status >= 400 && error.status < 500) {
@@ -54,3 +57,6 @@ app.use((error, req, res, next) => {
 app.listen(PORT, HOST, () => {
   console.log(`Store running at http://localhost:${PORT}`);
 });
+
+deleteOldData();
+setInterval(deleteOldData, 24 * 60 * 60 * 1000);
