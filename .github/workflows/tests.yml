@@ -1,0 +1,34 @@
+name: Privacy tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Start the store from zero
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+      - name: Install the test tools
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm test
+      - name: API tests
+        run: npx --yes newman@6.2.1 run postman/consent-api.postman_collection.json --color off
+      - name: Show the store log if a test failed
+        if: failure()
+        run: docker compose logs app
