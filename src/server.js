@@ -1,6 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 const pool = require('./db');
+const consentRouter = require('./consent');
 
 const app = express();
 const HOST = process.env.HOST || '127.0.0.1';
@@ -38,6 +39,16 @@ app.post('/api/newsletter', async (req, res) => {
     }
   }
   res.status(201).json({ message: 'Thanks for signing up.' });
+});
+
+app.use('/api/consent', consentRouter);
+
+app.use((error, req, res, next) => {
+  if (error.status >= 400 && error.status < 500) {
+    return res.status(error.status).json({ message: 'The request is not valid.' });
+  }
+  console.error('Request failed:', error.code || error.message);
+  res.status(500).json({ message: 'Something went wrong. Try again.' });
 });
 
 app.listen(PORT, HOST, () => {
