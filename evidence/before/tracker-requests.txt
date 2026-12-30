@@ -1,0 +1,10 @@
+[analytics] {"visitorId":"8f2ea61a-a2f3-40dc-8d7b-79301585acb7","page":"/"}
+[marketing] {"visitorId":"f07221ea-7c98-4196-ba2e-c3d8f0a775e4","page":"/","referrer":""}
+[analytics] {"visitorId":"8f2ea61a-a2f3-40dc-8d7b-79301585acb7","page":"/"}
+[marketing] {"visitorId":"f07221ea-7c98-4196-ba2e-c3d8f0a775e4","page":"/","referrer":"http://localhost:3000/"}
+[analytics] {"visitorId":"8f2ea61a-a2f3-40dc-8d7b-79301585acb7","page":"/newsletter.html"}
+[marketing] {"visitorId":"f07221ea-7c98-4196-ba2e-c3d8f0a775e4","page":"/newsletter.html","referrer":"http://localhost:3000/"}
+[analytics] {"visitorId":"8f2ea61a-a2f3-40dc-8d7b-79301585acb7","page":"/privacy.html"}
+[marketing] {"visitorId":"f07221ea-7c98-4196-ba2e-c3d8f0a775e4","page":"/privacy.html","referrer":"http://localhost:3000/newsletter.html"}
+[analytics] {"visitorId":"8f2ea61a-a2f3-40dc-8d7b-79301585acb7","page":"/"}
+[marketing] {"visitorId":"f07221ea-7c98-4196-ba2e-c3d8f0a775e4","page":"/","referrer":"http://localhost:3000/privacy.html"}
