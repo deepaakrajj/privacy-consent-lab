@@ -16,3 +16,5 @@ Step 2B start: Tue Dec 29 19:23:07 MST 2026
 Step 2B end: Tue Dec 29 19:23:56 MST 2026
 Step 2C start: Tue Dec 29 19:24:01 MST 2026
 Step 2C end: Tue Dec 29 19:24:01 MST 2026
+Step 2D start: Tue Dec 29 19:24:50 MST 2026
+Step 2D end: Wed Dec 30 03:02:05 MST 2026
