@@ -7,3 +7,4 @@
 | 1D | Store container could not start ("ports are not available") | The test server from Step 1C was still using port 3000 | Stopped the test server and started the container again |
 | 4A | "Accept all" was brighter than "Reject all" | Klaro's default button colors | Gave both buttons the same color and size |
 | 4A | Turning tracking off took more clicks than accepting | Klaro hides "Reject all" after the first choice | Added a one-click "Turn off all tracking" button |
+| 4B | The form said the name was optional, but the server still required it | The edit command failed because the terminal read "!" as a shortcut | Ran the edit again with single quotes and tested without a name |

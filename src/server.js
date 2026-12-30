@@ -25,8 +25,8 @@ app.post('/api/newsletter', async (req, res) => {
   const name = String(req.body?.name ?? '').trim();
   const email = String(req.body?.email ?? '').trim().toLowerCase();
 
-  if (!name || name.length > 100 || email.length > 254 || !EMAIL_PATTERN.test(email)) {
-    return res.status(400).json({ message: 'Enter a valid name and email.' });
+  if (name.length > 100 || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    return res.status(400).json({ message: 'Enter a valid email address.' });
   }
 
   try {

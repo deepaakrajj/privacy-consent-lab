@@ -22,10 +22,11 @@
     <h1>Stay in the loop.</h1>
     <p class="lead">New products, by email.</p>
     <form id="signup-form" class="card">
-      <label for="name">Name</label>
-      <input id="name" name="name" maxlength="100" required>
+      <label for="name">Name (optional)</label>
+      <input id="name" name="name" maxlength="100">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" maxlength="254" required>
+      <p class="hint">We use your email to send the newsletter and your name to greet you. We do not share them. You can sign up without a name.</p>
       <button class="button" type="submit">Sign up</button>
     </form>
     <p id="message" role="status"></p>

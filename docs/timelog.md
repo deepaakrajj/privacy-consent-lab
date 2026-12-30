@@ -22,3 +22,5 @@ Step 3 start: Wed Dec 30 03:03:04 MST 2026
 Step 3 end: Wed Dec 30 03:09:42 MST 2026
 Step 4A start: Wed Dec 30 03:09:48 MST 2026
 Step 4A end: Wed Dec 30 03:42:09 MST 2026
+Step 4B start: Wed Dec 30 03:44:16 MST 2026
+Step 4B end: Wed Dec 30 03:47:59 MST 2026

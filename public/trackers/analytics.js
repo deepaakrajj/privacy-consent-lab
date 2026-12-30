@@ -4,7 +4,7 @@
     .find((item) => item.startsWith('demo_analytics_id='));
   const id = saved ? saved.split('=')[1] : crypto.randomUUID();
 
-  document.cookie = `demo_analytics_id=${id}; path=/; max-age=31536000; SameSite=Lax`;
+  document.cookie = `demo_analytics_id=${id}; path=/; max-age=7776000; SameSite=Lax`;
 
   fetch('/collect/analytics', {
     method: 'POST',

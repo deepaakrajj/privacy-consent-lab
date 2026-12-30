@@ -8,9 +8,9 @@ Simulation. All data is fake. Not legal advice. The time limits are choices for 
 
 | Cookie | Purpose | Legal basis | Stored in | Kept for | Who can see it | Status |
 |---|---|---|---|---|---|---|
-| demo_analytics_id | Count visits and pages | Consent | Browser | Now 365 days. Target 90 days. | Visitor, store | Exists |
+| demo_analytics_id | Count visits and pages | Consent | Browser | 90 days (was 365) | Visitor, store | Exists |
 | demo_marketing_id | Follow interest for ads | Consent | Browser | 90 days | Visitor, store | Exists |
-| store_consent | Remember the visitor's choice | Needed to respect the choice | Browser | 180 days | Visitor, store | Step 4 |
+| store_consent | Remember the visitor's choice | Needed to respect the choice | Browser | 180 days | Visitor, store | Exists |
 | store_visitor_id | Link a choice to a random number, never to a name | Needed to prove the choice | Browser | 180 days | Visitor, store | Step 5 |
 
 ## Data sent by the trackers
@@ -39,7 +39,7 @@ The server sees the visitor's IP address, because every internet connection need
 
 ## What we found
 
-1. **The name is not needed.** A newsletter works with only an email. The name becomes optional in Step 4.
-2. **365 days is too long** for counting visits. The analytics cookie drops to 90 days in Step 4.
+1. **The name is not needed.** A newsletter works with only an email. The name is now optional.
+2. **365 days is too long** for counting visits. The analytics cookie now lasts 90 days.
 3. **Nothing is deleted on time today.** Every limit marked "target" is a plan until it is built and tested.
 4. **One person can see everything.** In a real company, only staff who need the data should have access.
