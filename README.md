@@ -4,6 +4,10 @@ A fake online store tracked its visitors without asking. This project finds the 
 
 **Simulation.** The company, people and data are fake. This is not legal advice, and it does not claim that the store meets any law.
 
+![Demo of the store before and after the fixes](docs/images/demo.gif)
+
+The demo was recorded by running this code. The counts start again for each new visitor and when tracking is turned off.
+
 ## Results
 
 | Test | Before | After |
@@ -19,9 +23,15 @@ A fake online store tracked its visitors without asking. This project finds the 
 
 The consent service also passed 18 of 18 checks in [Postman](postman/results.txt).
 
-| Before: tracked on the privacy page itself | After: nothing runs until the visitor agrees |
-|---|---|
-| ![Six tracker requests before the fix](evidence/before/02-requests.png) | ![No tracker requests and a consent banner](evidence/after/01-no-choice-requests.png) |
+### Before: tracked on the privacy page itself
+
+![Six tracker requests before the fix](docs/images/before-requests.png)
+
+### After: nothing runs until the visitor agrees
+
+![Consent banner and no tracker requests](docs/images/after-banner.png)
+
+These two pictures are cropped. The full screenshots are in the proof folders.
 
 All proof: [before](evidence/before/README.md) and [after](evidence/after/README.md).
 
