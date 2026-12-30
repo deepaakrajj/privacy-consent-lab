@@ -1,3 +1,5 @@
+Note: each time shows when the command ran. Steps 2C, 8 and 9 show almost no time because the start and end lines ran together. Their real length was not recorded.
+
 Step 1A start: Sun Dec 27 18:29:39 MST 2026
 Step 1A end: Sun Dec 27 18:34:58 MST 2026
 Step 1B start: Sun Dec 27 18:36:00 MST 2026
