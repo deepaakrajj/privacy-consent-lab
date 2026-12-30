@@ -16,7 +16,7 @@ flowchart LR
   N --> D[("MySQL: subscribers")]
 ```
 
-## After (planned)
+## After
 
 The visitor is asked first. The answer decides what loads.
 
