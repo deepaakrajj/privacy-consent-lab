@@ -11,7 +11,7 @@ Simulation. All data is fake. Not legal advice. The time limits are choices for 
 | demo_analytics_id | Count visits and pages | Consent | Browser | 90 days (was 365) | Visitor, store | Exists |
 | demo_marketing_id | Follow interest for ads | Consent | Browser | 90 days | Visitor, store | Exists |
 | store_consent | Remember the visitor's choice | Needed to respect the choice | Browser | 180 days | Visitor, store | Exists |
-| store_visitor_id | Link a choice to a random number, never to a name | Needed to prove the choice | Browser | 180 days | Visitor, store | Step 5 |
+| store_visitor_id | Link a choice to a random number, never to a name | Needed to prove the choice | Browser | 180 days | Visitor, store | Exists |
 
 ## Data sent by the trackers
 
@@ -29,7 +29,7 @@ Simulation. All data is fake. Not legal advice. The time limits are choices for 
 | subscribers.email | Send the newsletter | Consent | MySQL | Same as name | Store administrator | Exists |
 | subscribers.id | Number the row | Consent, as part of the signup | MySQL | Same as name | Store administrator | Exists |
 | subscribers.created_at | Know when the person signed up | Consent, as part of the signup | MySQL | Same as name | Store administrator | Exists |
-| Consent history: visitor ID, time, categories, policy version | Prove what was chosen and when | Legal duty to prove consent | MySQL | 24 months | Store administrator | Step 5 |
+| Consent history: visitor ID, time, categories, policy version | Prove what was chosen and when | Legal duty to prove consent | MySQL | Now no limit. Target 24 months. | Store administrator | Exists |
 | Identity check code | Confirm who is asking | Legal duty to answer the request safely | MySQL, in scrambled form (hash) | 10 minutes | Nobody can read it in the database. In this lab, the code appears in a local log. | Step 7 |
 | Request record: type, date, result | Prove that a request was completed | Legal duty to show it was done | MySQL | 24 months | Store administrator | Step 7 |
 
