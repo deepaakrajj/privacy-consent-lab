@@ -1,6 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 const pool = require('./db');
+const trackersRouter = require('./trackers');
 const consentRouter = require('./consent');
 const rightsRouter = require('./rights');
 const deleteOldData = require('./retention');
@@ -8,21 +9,13 @@ const deleteOldData = require('./retention');
 const app = express();
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = process.env.PORT || 3000;
-const TRACKERS = ['analytics', 'marketing'];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/vendor/klaro', express.static(path.join(__dirname, '..', 'node_modules', 'klaro', 'dist')));
 
-app.post('/collect/:tracker', (req, res) => {
-  const { tracker } = req.params;
-  if (!TRACKERS.includes(tracker)) {
-    return res.status(404).end();
-  }
-  console.log(`[${tracker}] ${JSON.stringify(req.body)}`);
-  res.status(204).end();
-});
+app.use('/collect', trackersRouter);
 
 app.post('/api/newsletter', async (req, res) => {
   const name = String(req.body?.name ?? '').trim();

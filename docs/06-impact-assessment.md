@@ -6,7 +6,7 @@ Simulation. Not legal advice. Date: December 30, 2026.
 
 The demo store after the privacy fixes: two optional trackers, a newsletter signup, saved consent choices, and requests to copy or delete data.
 
-**Result:** the store can go live as a demo with fake data. Four things must be fixed before any real use. They are marked "Fix first" below.
+**Result:** the store can go live as a demo with fake data. Three things must be fixed before any real use. They are marked "Fix first" below.
 
 ## Is the data needed?
 
@@ -30,7 +30,7 @@ Likelihood and harm are the assessor's judgment: Low, Medium or High.
 | P5 | Database theft through harmful input | Medium, High | Input checks and prepared statements. Tested. | Low |
 | P6 | Data is read while it travels | Low here, High on the internet | Everything stays on one computer | **Fix first:** use HTTPS |
 | P7 | The code is seen by the wrong person | Low here, High in real use | The code appears only in a local log, for this lab | **Fix first:** send it by real email and remove it from the log |
-| P8 | A tracker sends data although the visitor said no | Low, High | The browser blocks trackers | **Fix first:** the server accepts tracker data without checking consent |
+| P8 | A tracker sends data although the visitor said no | Low, High | The browser blocks trackers, and the server refuses tracker data without consent. Tested. | Low |
 | P9 | A choice is not saved because the connection fails | Low, Medium | The browser shows an error in its console | Medium. There is no automatic retry. |
 | P10 | Someone signs up another person's email | Medium, Low | The person can delete the data | **Fix first:** ask people to confirm their email before adding them |
 | P11 | One administrator can see all data | Medium, Medium | Names are optional and data is limited | Medium. A real team needs separate access rights. |

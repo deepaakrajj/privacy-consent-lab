@@ -1,0 +1,4 @@
+Ads, no consent: 403
+Ads, consent: 204
+Ads, consent but privacy signal on: 403
+Analytics, consent and privacy signal on: 204

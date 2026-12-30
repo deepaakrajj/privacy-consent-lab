@@ -32,13 +32,17 @@
         ? await send(`/api/consent/${visitorId}/withdraw`, {})
         : await send('/api/consent', {
             visitorId,
-            categories: { analytics: consents.analytics, marketing: consents.marketing },
+            categories: { analytics: consents.analytics === true, marketing: consents.marketing === true },
             policyVersion: POLICY_VERSION
           });
       if (!response.ok) console.error('Choice was not recorded:', response.status);
     } catch {
       console.error('Choice was not recorded: the store could not be reached.');
     }
+  }
+
+  if (window.marketingStoppedBySignal) {
+    saveChoice({ analytics: manager.consents.analytics, marketing: false });
   }
 
   manager.watch({

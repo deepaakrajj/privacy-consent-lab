@@ -17,6 +17,7 @@ The demo was recorded by running this code. The counts start again for each new 
 | Visitor clicks Accept all | No choice given | Both trackers run |
 | Visitor allows analytics only | Not possible | Analytics runs, marketing does not |
 | Visitor changes their mind | Not possible | Tracker cookies deleted, 0 new requests |
+| Browser sends a privacy signal (Global Privacy Control) | Ignored | Ads tracking stays off, even after Accept all |
 | Proof of each choice | None | Saved with time and policy version, history kept |
 | Copy or delete my data | Not possible | Works after an identity check |
 | Data older than 24 months | Kept forever | Deleted automatically |
@@ -66,7 +67,5 @@ To see the store before the fixes, check out the Git tag `before`.
 
 - The trackers are fake and local. No outside company receives data.
 - Browser tests were done by hand, in one browser (Brave).
-- The server accepts tracker data without checking consent. The block is in the browser only.
 - The identity code appears in a local log instead of a real email.
 - The store has no HTTPS, because it runs on one computer.
-- The browser privacy signal (Global Privacy Control) is not supported yet.

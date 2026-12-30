@@ -42,6 +42,29 @@ window.klaroConfig = {
   ]
 };
 
+if (navigator.globalPrivacyControl === true) {
+  const { klaroConfig } = window;
+  klaroConfig.services = klaroConfig.services.filter((service) => service.name !== 'marketing');
+  klaroConfig.translations.en.consentNotice.description =
+    'Your browser sends a privacy signal, so ads tracking stays off. Can we use one cookie to count visits? You can say no, and the store works the same.';
+
+  const saved = document.cookie.split('; ').find((item) => item.startsWith('store_consent='));
+  if (saved) {
+    const choice = JSON.parse(decodeURIComponent(saved.split('=')[1]));
+    if (choice.marketing) {
+      choice.marketing = false;
+      document.cookie = `store_consent=${encodeURIComponent(JSON.stringify(choice))}; path=/; max-age=15552000; SameSite=Lax`;
+      window.marketingStoppedBySignal = true;
+    }
+  }
+  document.cookie = 'demo_marketing_id=; path=/; max-age=0';
+
+  const signalMessage = document.getElementById('signal-message');
+  if (signalMessage) {
+    signalMessage.textContent = 'Your browser sends a privacy signal (Global Privacy Control). Ads tracking stays off.';
+  }
+}
+
 document.addEventListener('click', (event) => {
   if (event.target.closest('.cookie-settings')) {
     klaro.show(window.klaroConfig, true);
