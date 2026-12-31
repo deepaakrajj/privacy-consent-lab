@@ -88,3 +88,31 @@ test('server refuses tracker data without consent', async ({ request }) => {
   const response = await request.post('/collect/marketing', { data: {} });
   expect(response.status()).toBe(403);
 });
+
+test('analytics can run without ads', async ({ page, context }) => {
+  const requests = watchTrackers(page);
+  await page.goto('/');
+  await button(page, 'Cookie settings').click();
+  await page.locator('label[for="purpose-item-analytics"]').first().click();
+  await button(page, 'Save my choice').click();
+  await expect.poll(() => requests).toContain('/collect/analytics');
+  await visitAllPages(page);
+  expect(requests.filter((path) => path.includes('marketing'))).toEqual([]);
+  expect(await trackerCookies(context)).toEqual(['demo_analytics_id']);
+});
+
+test('choices can be opened from every page', async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    await button(page, 'Cookie settings').click();
+    await expect(page.locator('.cookie-modal')).toBeVisible();
+  }
+});
+
+test('no tracker loads if the banner tool fails', async ({ page, context }) => {
+  await page.route('**/vendor/klaro/**', (route) => route.abort());
+  const requests = watchTrackers(page);
+  await visitAllPages(page);
+  expect(requests).toEqual([]);
+  expect(await trackerCookies(context)).toEqual([]);
+});
