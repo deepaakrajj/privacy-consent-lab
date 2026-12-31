@@ -17,7 +17,7 @@ OneTrust is a commercial privacy platform that many companies use. This page com
 | Copy or delete requests | A form with a one-time code | Request intake through a portal, automated identity check, data discovery and deletion | [5] |
 | Data inventory | One document, updated by hand | Automated data mapping and an inventory of assets, processes and vendors | [6] |
 | Impact assessment | One document, written by hand | Assessment workflows that can fill in answers from company documents | [6] |
-| Data incidents | Not built | Records the incident and gives guidance on when to notify | [6] |
+| Data incidents | Written steps only | Records the incident and gives guidance on when to notify | [6] |
 
 ## Main differences
 

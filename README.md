@@ -53,7 +53,10 @@ Work plan: [project board](https://github.com/users/deepaakrajj/projects/3).
 9. [Rollout and rollback plan](docs/09-rollout-plan.md)
 10. [Notice to staff](docs/10-staff-notice.md)
 11. [Comparison with OneTrust, from public documentation](docs/11-onetrust-feature-map.md)
-12. [Problems and fixes](docs/problems.md)
+12. [Privacy assessment of an AI chatbot idea](docs/12-ai-assessment.md)
+13. [Vendor privacy review](docs/13-vendor-review.md)
+14. [Breach response steps](docs/14-breach-response.md)
+15. [Problems and fixes](docs/problems.md)
 
 ## Tools
 
