@@ -38,6 +38,8 @@ These two pictures are cropped. The full screenshots are in the proof folders.
 
 All proof: [before](evidence/before/README.md) and [after](evidence/after/README.md).
 
+Work plan: [project board](https://github.com/users/deepaakrajj/projects/3).
+
 ## Documents
 
 1. [Three privacy laws compared](docs/01-privacy-laws.md)
