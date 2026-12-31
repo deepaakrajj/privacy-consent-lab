@@ -52,7 +52,8 @@ Work plan: [project board](https://github.com/users/deepaakrajj/projects/3).
 8. [Configuration guide](docs/08-configuration-guide.md)
 9. [Rollout and rollback plan](docs/09-rollout-plan.md)
 10. [Notice to staff](docs/10-staff-notice.md)
-11. [Problems and fixes](docs/problems.md)
+11. [Comparison with OneTrust, from public documentation](docs/11-onetrust-feature-map.md)
+12. [Problems and fixes](docs/problems.md)
 
 ## Tools
 
